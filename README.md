@@ -1,44 +1,80 @@
 # AI Platform
 
-This is a Next.js project built with the App Router.
+A modern landing-page style web app built with **Next.js (App Router)**, **React**, and **Tailwind CSS v4**.
 
-## Development
+## Tech Stack
 
-Install dependencies and start the local dev server:
-
-```bash
-npm install
-npm run dev
-```
-
-Open http://localhost:3000 in your browser.
-
-## Production Build
-
-Run a production build locally before deploying:
-
-```bash
-npm run build
-```
-
-If the build succeeds locally, it should deploy cleanly to Vercel.
-
-## Deploy on Vercel
-
-Use the repository root as the project root in Vercel.
-
-Recommended settings:
-
-- Framework Preset: Next.js
-- Root Directory: leave empty or point it to the repository root
-- Build Command: npm run build
-- Install Command: npm install or leave the default auto-detected value
-- Output Directory: leave empty
-
-Environment variables are not required for the current codebase. If you add any later, enter them in the Vercel Environment Variables section for the appropriate environments.
+- Next.js `16.2.9`
+- React `19.2.4`
+- Tailwind CSS `^4`
+- ESLint `^9` with `eslint-config-next`
 
 ## Project Structure
 
-- src/app contains the Next.js pages and global styles.
-- src/components contains the UI sections used on the landing page.
-- src/utils contains pricing helpers and related logic.
+```text
+.
+├── public/
+│   └── assets/                # SVG icons used across the UI
+├── src/
+│   ├── app/
+│   │   ├── layout.js          # Root layout
+│   │   ├── page.js            # Home page entry
+│   │   └── globals.css        # Global styles
+│   ├── components/            # Reusable UI sections/components
+│   │   ├── Navbar.jsx
+│   │   ├── Hero.jsx
+│   │   ├── FeatureSection.jsx
+│   │   ├── PricingSection.jsx
+│   │   ├── PricingCard.jsx
+│   │   ├── Testimonials.jsx
+│   │   ├── BentoGrid.jsx
+│   │   ├── CTA.jsx
+│   │   ├── Footer.jsx
+│   │   └── BackToTop.jsx
+│   └── utils/
+│       ├── pricingMatrix.js   # Pricing configuration/data
+│       └── calculatePrice.js  # Price calculation helper
+├── next.config.mjs
+├── postcss.config.mjs
+├── eslint.config.mjs
+└── jsconfig.json
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- npm (or yarn/pnpm/bun)
+
+### Install
+
+```bash
+npm install
+```
+
+### Run in Development
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+### Build for Production
+
+```bash
+npm run build
+npm run start
+```
+
+### Lint
+
+```bash
+npm run lint
+```
+
+## Notes
+
+- This repo currently contains a front-end Next.js app (no backend service code in this repository).
+- Static icons are stored in `public/assets`.
